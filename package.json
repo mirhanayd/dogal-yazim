@@ -1,0 +1,35 @@
+{
+  "name": "dogal-yazim",
+  "version": "0.1.0",
+  "description": "Natural-writing checker for English and Turkish: sentence rhythm, banned AI phrases, Turkish verb endings and author trace. CLI + MCP server, no dependencies.",
+  "bin": {
+    "dogal-yazim": "bin/dogal-yazim.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "bin",
+    "src",
+    "rules",
+    "skills",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/test.js",
+    "calibrate": "node test/run-fixtures.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "writing",
+    "style",
+    "linter",
+    "turkish",
+    "mcp",
+    "ai-detection"
+  ],
+  "author": "Mirhan",
+  "license": "MIT"
+}

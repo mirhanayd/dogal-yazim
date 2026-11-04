@@ -1,0 +1,32 @@
+{
+  "_note": "ZeroGPT results recorded on 2026-11-04. 'flagged' = sentences ZeroGPT highlighted.",
+  "en_ai_original.txt": {"zerogpt": 99.7, "flagged": "all body sentences"},
+  "en_humanized.txt": {"zerogpt": 26.5},
+  "en_rules_v1.txt": {
+    "zerogpt": 48.5,
+    "flagged": [
+      "In 1900, one person in eight lived in a city.",
+      "The United Nations now expects close to 70 percent by 2050.",
+      "Our cities were not built for it, and the people paying the price are usually the oldest and the poorest.",
+      "Heat is the clearest example.",
+      "Asphalt and concrete soak up sunlight all day and release it at night.",
+      "A city block can stay several degrees warmer than the farmland around it.",
+      "During the 2003 European heatwave, thousands of older people died in apartments that never cooled down.",
+      "Their shade keeps pavement cooler, and the water they release lowers the air temperature around them.",
+      "Many studies on parks and health compare greener and less green neighbourhoods at a single moment.",
+      "You can measure a shaded street and an unshaded one on the same afternoon.",
+      "Mental health is harder to pin down."
+    ]
+  },
+  "en_zero.txt": {"zerogpt": 0, "flagged": []},
+  "tr_ai_original.txt": {"zerogpt": 80},
+  "tr_humanized.txt": {"zerogpt": 67.6},
+  "tr_rules_v1.txt": {
+    "zerogpt": 6.2,
+    "flagged": [
+      "1900 yılında her sekiz kişiden biri kentte yaşıyordu.",
+      "Birleşmiş Milletler bu oranın 2050'de yüzde 70'e yaklaşacağını tahmin ediyor."
+    ]
+  },
+  "tr_zero.txt": {"zerogpt": 0, "flagged": []}
+}
