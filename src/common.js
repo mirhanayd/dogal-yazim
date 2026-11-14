@@ -72,7 +72,7 @@ function authorTraceRule(id, paragraphs, markers, run, ratio) {
       });
     }
   }
-  const r = rule(id, 'hata', 'Bilgi cümleleri çıplak değil (yazar izi var)', null, null, hits);
+  const r = rule(id, 'uyari', 'Bilgi cümleleri çıplak değil (yazar izi var)', null, null, hits);
   r.detail = `${bare}/${total} cümlede yazar izi yok` + (hits.length ? `; ${hits.length} paragraf sınırı aşıyor` : '');
   return r;
 }
@@ -101,14 +101,14 @@ function bareStatisticRule(id, paragraphs, markers) {
       if (STAT.test(s.text) && !hasTrace(s.text, markers)) hits.push({ paragraph: p.index, line: p.line, text: s.text, note: 'istatistik yazar izi olmadan verilmiş' });
     }
   }
-  return rule(id, 'hata', 'İstatistikler çıplak değil (görüş, kaynak mesafesi ya da birinci şahısla veriliyor)', null, null, hits);
+  return rule(id, 'uyari', 'İstatistikler çıplak değil (görüş, kaynak mesafesi ya da birinci şahısla veriliyor)', null, null, hits);
 }
 
 /** Text-level share of short sentences, plus a per-paragraph warning. */
 function shortSentenceRules(prefix, paragraphs, sentences, maxWords, minShare) {
   const short = sentences.filter((s) => s.words <= maxWords).length;
   const share = sentences.length ? short / sentences.length : 0;
-  const text = rule(`${prefix}.ritim.kisa-oran`, 'hata', `Cümlelerin en az %${Math.round(minShare * 100)}'i kısa (≤${maxWords} kelime)`,
+  const text = rule(`${prefix}.ritim.kisa-oran`, 'uyari', `Cümlelerin en az %${Math.round(minShare * 100)}'i kısa (≤${maxWords} kelime)`,
     share >= minShare, `%${Math.round(share * 100)} (${short}/${sentences.length})`);
   const para = rule(`${prefix}.ritim.kisa-paragraf`, 'uyari', `Her paragrafta ≤${maxWords} kelimelik bir cümle var`, null, null,
     paragraphs.filter((p) => p.sentences.length >= 3 && !p.sentences.some((s) => s.words <= maxWords))

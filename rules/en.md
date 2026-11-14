@@ -1,12 +1,12 @@
 # English writing rules (dogal-yazim)
 
-Target: ZeroGPT 0%. Write, run `dogal-yazim kontrol <file> --dil en`, fix every HATA, repeat until it says GEÇTİ.
+These rules remove common AI patterns. They do NOT guarantee a ZeroGPT score: on 14 Nov 2026 a paragraph that followed all of them scored 100%. After the checker passes, test on ZeroGPT and rewrite only the highlighted sentences until 0%.
 Rule ids in brackets match the checker output.
 
-## 1. Author trace — the rule that moved the score most
-In validation, text that met every rhythm rule still scored 48.5%. Every flagged sentence was a plain, impersonal statement of fact. Adding a voice took it to 0%.
+## 1. Author trace
+In the 4 Nov test, adding a voice helped one text reach 0% (with the ZeroGPT loop). On 14 Nov a voiced paragraph still scored 100%, so treat this as style advice, not a detector fix.
 
-- Never leave an information sentence bare. A trace is any of: I / we / our / you; a contraction (it's, don't); an opinion or stance word (I think, honestly, probably, though, still, just); a question; a colon, dash or parentheses; an analogy (same reason, like a, as if); a conversational opener (So, And, But, Still, Take…). [en.yazar-izi]
+- Never leave an information sentence bare. A trace is any of: I / we / our / you; a contraction (it's, don't); an opinion or stance word (I think, honestly, probably, though, still, just); a question; an analogy (same reason, like a, as if); a conversational opener (So, And, But, Still, Take…). [en.yazar-izi]
 - No paragraph may contain 4 or more bare sentences in a row, and at least 1 in 4 sentences per paragraph must carry a trace. [en.yazar-izi]
 - Never state a statistic bare. Put distance or a voice on it: "Then I read that only one person in eight…", "the UN now guesses…". [en.yazar-izi.istatistik]
 - Explain a mechanism with an analogy, not textbook prose: "Trees sweat, basically. Same reason you shiver climbing out of a pool."
@@ -14,8 +14,8 @@ In validation, text that met every rhythm rule still scored 48.5%. Every flagged
 - Do not invent personal experiences. If there is no real observation, use an opinion, a question or an analogy instead.
 
 ## 2. Sentence rhythm
-- Mean sentence length 10–16 words; never above 20. No sentence over 30 words. [en.ritim.ortalama, en.ritim.uzun]
-- At least 15% of sentences are 6 words or fewer; aim for one per paragraph. [en.ritim.kisa-oran, en.ritim.kisa-paragraf]
+- Warning only: mean sentence length 10–22 words. Hard rule: no sentence over 30 words. [en.ritim.ortalama, en.ritim.uzun]
+- Warning only: some short sentences help variety. A 0% paragraph on 14 Nov had none. [en.ritim.kisa-oran, en.ritim.kisa-paragraf]
 - No three consecutive sentences within ±3 words of each other. [en.ritim.tekduze]
 - No ", which…" clauses; make a new sentence. [en.ritim.which]
 - Fewer than 1 comma per sentence on average. [en.ritim.virgul]

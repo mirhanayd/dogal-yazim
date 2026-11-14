@@ -1,7 +1,12 @@
 {
-  "_note": "ZeroGPT results recorded on 2026-11-04. 'flagged' = sentences ZeroGPT highlighted.",
-  "en_ai_original.txt": {"zerogpt": 99.7, "flagged": "all body sentences"},
-  "en_humanized.txt": {"zerogpt": 26.5},
+  "_note": "ZeroGPT results recorded on 2026-11-04 and 2026-11-14. 'flagged' = sentences ZeroGPT highlighted. Since 14 Nov: the checker is a style linter and does not predict ZeroGPT; see test/vcd/variants.json (16 variants).",
+  "en_ai_original.txt": {
+    "zerogpt": 99.7,
+    "flagged": "all body sentences"
+  },
+  "en_humanized.txt": {
+    "zerogpt": 26.5
+  },
   "en_rules_v1.txt": {
     "zerogpt": 48.5,
     "flagged": [
@@ -18,9 +23,16 @@
       "Mental health is harder to pin down."
     ]
   },
-  "en_zero.txt": {"zerogpt": 0, "flagged": []},
-  "tr_ai_original.txt": {"zerogpt": 80},
-  "tr_humanized.txt": {"zerogpt": 67.6},
+  "en_zero.txt": {
+    "zerogpt": 0,
+    "flagged": []
+  },
+  "tr_ai_original.txt": {
+    "zerogpt": 80
+  },
+  "tr_humanized.txt": {
+    "zerogpt": 67.6
+  },
   "tr_rules_v1.txt": {
     "zerogpt": 6.2,
     "flagged": [
@@ -28,5 +40,17 @@
       "Birleşmiş Milletler bu oranın 2050'de yüzde 70'e yaklaşacağını tahmin ediyor."
     ]
   },
-  "tr_zero.txt": {"zerogpt": 0, "flagged": []}
+  "tr_zero.txt": {
+    "zerogpt": 0,
+    "flagged": []
+  },
+  "en_vcd_original.txt": {
+    "zerogpt": 100,
+    "flagged": "all 8 sentences",
+    "note": "user's paragraph, written with the dogal-yazim rules"
+  },
+  "en_vcd_humanized.txt": {
+    "zerogpt": 0,
+    "note": "aihumanize.io output; changes meaning in 3 places"
+  }
 }

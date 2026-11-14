@@ -1,13 +1,13 @@
 # Türkçe yazım kuralları (dogal-yazim)
 
-Hedef: ZeroGPT %0. Yaz, `dogal-yazim kontrol <dosya> --dil tr` çalıştır, her HATA'yı düzelt, GEÇTİ diyene kadar tekrarla.
+Bu kurallar yaygın AI kalıplarını temizler; ZeroGPT skorunu garanti ETMEZ (14 Kasım'da tüm kurallara uyan bir paragraf %100 aldı). Denetleyici geçince metni ZeroGPT'de dene ve yalnızca işaretlenen cümleleri yeniden yaz.
 Köşeli parantezdeki kimlikler aracın çıktısıyla aynıdır.
 
-## 1. Yazar izi — skoru en çok etkileyen kural
+## 1. Yazar izi
 Doğrulamada kurallara uyan Türkçe örnek %6.2 aldı; yalnızca girişteki iki çıplak istatistik cümlesi işaretlendi. Onlara ses eklenince %0 oldu.
 
 - İstatistiği asla çıplak verme. Duyulan geçmiş (-mış) ya da kaynağa mesafe kullan: "Bir rakam beni epey şaşırttı: 1900'de her sekiz kişiden yalnızca biri kentte yaşıyormuş. BM'ye bakılırsa 2050'de bu oran yüzde 70'e dayanacak." [tr.yazar-izi.istatistik]
-- Bir paragrafta art arda 4 ya da daha fazla çıplak bilgi cümlesi olmasın. Yazar izi şunlardan biri: ben/biz, -ımız/-imiz, birinci şahıs fiil (-yoruz, -dık, -malıyız), cümle sonunda -mış, görüş sözcüğü (bence, bana göre, sanırım, aslında, açıkçası, belki, zaten, yine de, yani, bu yüzden, bakılırsa), soru, iki nokta, tire, parantez, benzetme (sanki, tıpkı, adeta). [tr.yazar-izi]
+- Bir paragrafta art arda 4 ya da daha fazla çıplak bilgi cümlesi olmasın. Yazar izi şunlardan biri: ben/biz, -ımız/-imiz, birinci şahıs fiil (-yoruz, -dık, -malıyız), cümle sonunda -mış, görüş sözcüğü (bence, bana göre, sanırım, aslında, açıkçası, belki, zaten, yine de, yani, bu yüzden, bakılırsa), soru, benzetme (sanki, tıpkı, adeta). [tr.yazar-izi]
 - Görüş ve "biz" kullan: "Bana göre…", "dikkatli olmalıyız", "kentlerimiz". [tr.ses.biz]
 - Mekanizmayı ders kitabı gibi anlatma; benzetme ya da gündelik dil kullan.
 - Uydurma deneyim ekleme. Gerçek bir gözlem yoksa görüş, soru ya da benzetme kullan.
@@ -19,8 +19,8 @@ Doğrulamada kurallara uyan Türkçe örnek %6.2 aldı; yalnızca girişteki iki
 - Paragrafta en fazla iki "-dır" sonu; akademik metinde -dır'ı tamamen atma. [tr.ekler.dir]
 
 ## 3. Cümle ritmi
-- Ortalama cümle 8–14 kelime; hiçbir cümle 22 kelimeyi geçmesin. [tr.ritim.ortalama, tr.ritim.uzun]
-- Cümlelerin en az %15'i 6 kelime ya da daha kısa; tercihen her paragrafta bir. [tr.ritim.kisa-oran, tr.ritim.kisa-paragraf]
+- Yalnızca uyarı: ortalama cümle 8–14 kelime. Kesin kural: hiçbir cümle 22 kelimeyi geçmesin. [tr.ritim.ortalama, tr.ritim.uzun]
+- Yalnızca uyarı: kısa cümleler çeşitlilik sağlar. [tr.ritim.kisa-oran, tr.ritim.kisa-paragraf]
 - Paragrafta en fazla bir noktalı virgül. [tr.ritim.noktali-virgul]
 - Üçlü liste ("A, B ve C") yasak; en fazla iki öğe. [tr.ritim.uclu-liste]
 - Bir cümlede en fazla bir sıfat-fiil yan cümlesi (-en/-an, -dığı/-acağı). [tr.ritim.sifat-fiil]

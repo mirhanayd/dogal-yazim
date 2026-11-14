@@ -41,6 +41,7 @@ function formatReport(report, { verbose = false, maxHits = 5 } = {}) {
   out.push(report.passed
     ? `SONUÇ: GEÇTİ — ${report.warnings} uyarı`
     : `SONUÇ: GEÇMEDİ — ${report.errors} hata, ${report.warnings} uyarı`);
+  out.push('Not: Bu sonuç stil kurallarını ölçer, ZeroGPT skorunu tahmin etmez. Son adım: metni ZeroGPT\'de dene, yalnızca işaretlenen cümleleri yeniden yaz.');
   out.push('');
   const failed = report.results.filter((r) => !r.ok);
   const order = (r) => (r.severity === 'hata' ? 0 : 1);

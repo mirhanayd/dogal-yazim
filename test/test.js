@@ -13,7 +13,10 @@ const t = (name, fn) => { fn(); n++; console.log(`ok - ${name}`); };
 
 // Calibration: texts that scored 0% on ZeroGPT pass; the others fail.
 for (const f of ['en_zero.txt', 'tr_zero.txt']) t(`${f} geçer`, () => assert.strictEqual(kontrol(fx(f)).passed, true));
-for (const f of ['en_ai_original.txt', 'en_humanized.txt', 'en_rules_v1.txt', 'tr_ai_original.txt', 'tr_humanized.txt', 'tr_rules_v1.txt']) {
+// AI originals still break the hard style rules (banned phrases, -mektedir, triads).
+// The checker does not predict ZeroGPT: en_vcd_original.txt scored 100% and the
+// en_vcd_humanized.txt 0%, so no pass/fail is asserted for them or the *_rules_v1 texts.
+for (const f of ['en_ai_original.txt', 'en_humanized.txt', 'tr_ai_original.txt', 'tr_humanized.txt']) {
   t(`${f} kalır`, () => assert.strictEqual(kontrol(fx(f)).passed, false));
 }
 
@@ -33,7 +36,7 @@ t('Türkçe fiil sonları', () => {
 
 t('çıplak istatistik yakalanır, sesli istatistik geçer', () => {
   const bare = kontrol('1900 yılında her sekiz kişiden biri kentte yaşıyordu. Bu çok hızlı. Kentlerimiz hazır değildi.', { lang: 'tr' });
-  assert.ok(bare.results.find((r) => r.id === 'tr.yazar-izi.istatistik' && !r.ok));
+  assert.ok(bare.results.find((r) => r.id === 'tr.yazar-izi.istatistik' && !r.ok && r.severity === 'uyari'));
   const voiced = kontrol('Bir rakam beni şaşırttı: 1900\'de her sekiz kişiden biri kentte yaşıyormuş. Bu çok hızlı. Kentlerimiz hazır değildi.', { lang: 'tr' });
   assert.ok(voiced.results.find((r) => r.id === 'tr.yazar-izi.istatistik' && r.ok));
 });

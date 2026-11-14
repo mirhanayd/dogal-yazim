@@ -1,0 +1,71 @@
+{
+ "O_original": {
+  "text": "I started from the VCD paper and searched in three directions. Backward, I followed its references to the ideas it builds on. Forward, I read papers that cite it on Google Scholar and arXiv. Last, I ran one Consensus search (\"contrastive decoding to mitigate object hallucination in large vision-language models\") and screened the 50 returned titles and abstracts. Most were new variants of the same contrast with a different corrupted input. Each paper I kept had a job: some introduced a core idea, and one is the model I test. Others compete with VCD at decoding time or criticise the whole family. Eight papers made the cut (matrix below).",
+  "zerogpt": 100
+ },
+ "A_humanized": {
+  "text": "I began my research with the VCD paper and sought information in three ways. I began by going back and looking at the literature that VCD references. I also looked ahead at papers that reference VCD on Google Scholar and arXiv. Lastly, I conducted the search \"contrastive decoding to mitigate object hallucination in large vision-language models,\" resulting in 50 papers that I scanned for titles and abstracts. Most of them turned out to be the same papers but using different corrupted input. Each one was selected because it had an interesting contribution including core ideas as well as the VCD model I will try out. I finally retained the eight most relevant papers.",
+  "zerogpt": 0
+ },
+ "B_no_parallel": {
+  "text": "I started from the VCD paper and searched in three directions. I followed its references back to the ideas it builds on, and then I read the papers that cite it on Google Scholar and arXiv. I also ran one Consensus search (\"contrastive decoding to mitigate object hallucination in large vision-language models\") and screened the 50 returned titles and abstracts. Most were new variants of the same contrast with a different corrupted input. Each paper I kept had a job: some introduced a core idea, and one is the model I test. Others compete with VCD at decoding time or criticise the whole family. Eight papers made the cut (matrix below).",
+  "zerogpt": 100
+ },
+ "C_origFirst4_humLast3": {
+  "text": "I started from the VCD paper and searched in three directions. Backward, I followed its references to the ideas it builds on. Forward, I read papers that cite it on Google Scholar and arXiv. Last, I ran one Consensus search (\"contrastive decoding to mitigate object hallucination in large vision-language models\") and screened the 50 returned titles and abstracts. Most of them turned out to be the same papers but using different corrupted input. Each one was selected because it had an interesting contribution including core ideas as well as the VCD model I will try out. I finally retained the eight most relevant papers.",
+  "zerogpt": 0
+ },
+ "D_humFirst4_origLast4": {
+  "text": "I began my research with the VCD paper and sought information in three ways. I began by going back and looking at the literature that VCD references. I also looked ahead at papers that reference VCD on Google Scholar and arXiv. Lastly, I conducted the search \"contrastive decoding to mitigate object hallucination in large vision-language models,\" resulting in 50 papers that I scanned for titles and abstracts. Most were new variants of the same contrast with a different corrupted input. Each paper I kept had a job: some introduced a core idea, and one is the model I test. Others compete with VCD at decoding time or criticise the whole family. Eight papers made the cut (matrix below).",
+  "zerogpt": 16.1
+ },
+ "E_plain_6to8": {
+  "text": "I started from the VCD paper and searched in three directions. Backward, I followed its references to the ideas it builds on. Forward, I read papers that cite it on Google Scholar and arXiv. Last, I ran one Consensus search (\"contrastive decoding to mitigate object hallucination in large vision-language models\") and screened the 50 returned titles and abstracts. Most were new variants of the same contrast with a different corrupted input. I kept a paper only if it did something specific for my project. Some of them introduced a core idea, and one of them is the model I test. The others either compete with VCD at decoding time or criticise this whole group of methods. In the end I kept eight papers, which are listed in the matrix below.",
+  "zerogpt": 100
+ },
+ "F_plain_8": {
+  "text": "I started from the VCD paper and searched in three directions. Backward, I followed its references to the ideas it builds on. Forward, I read papers that cite it on Google Scholar and arXiv. Last, I ran one Consensus search (\"contrastive decoding to mitigate object hallucination in large vision-language models\") and screened the 50 returned titles and abstracts. Most were new variants of the same contrast with a different corrupted input. Each paper I kept had a job: some introduced a core idea, and one is the model I test. Others compete with VCD at decoding time or criticise the whole family. In the end I kept eight papers, which are listed in the matrix below.",
+  "zerogpt": 100
+ },
+ "H_reasoning_voice": {
+  "text": "I started with the VCD paper itself and worked outward from it in three directions. First I went backward through its reference list, to see which ideas it builds on. Then I went forward, looking at papers that cite it on Google Scholar and arXiv. Finally I ran a single search on Consensus (\"contrastive decoding to mitigate object hallucination in large vision-language models\") and read through the titles and abstracts of the 50 results it gave me. Honestly, most of them were the same trick again: contrast the model's output against a different corrupted input. I only kept a paper if I could say what it was doing in my project. A few introduced the core ideas, one is the model I actually test, and the rest either compete with VCD at decoding time or argue that the whole approach is flawed. That left me with eight papers, listed in the matrix below.",
+  "zerogpt": 100
+ },
+ "I_plain_wordy": {
+  "text": "I began with the VCD paper and then looked for related work in three ways. First, I went back through the papers that VCD itself cites. After that, I looked at newer papers that cite VCD, using Google Scholar and arXiv. Lastly, I did one search on Consensus with the query \"contrastive decoding to mitigate object hallucination in large vision-language models\" and went through the titles and abstracts of the 50 papers it returned. Most of them turned out to use the same contrast idea, just with a different corrupted input. I selected papers that each played a clear role in my review: some introduced a core idea, one is the model that I test, and others either compete with VCD at decoding time or criticise this whole family of methods. In the end, I kept eight papers, which are shown in the matrix below.",
+  "zerogpt": 100
+ },
+ "J_s5_hum": {
+  "text": "I started from the VCD paper and searched in three directions. Backward, I followed its references to the ideas it builds on. Forward, I read papers that cite it on Google Scholar and arXiv. Last, I ran one Consensus search (\"contrastive decoding to mitigate object hallucination in large vision-language models\") and screened the 50 returned titles and abstracts. Most of them turned out to be the same papers but using different corrupted input. Each paper I kept had a job: some introduced a core idea, and one is the model I test. Others compete with VCD at decoding time or criticise the whole family. Eight papers made the cut (matrix below).",
+  "zerogpt": 100
+ },
+ "K_s6_hum": {
+  "text": "I started from the VCD paper and searched in three directions. Backward, I followed its references to the ideas it builds on. Forward, I read papers that cite it on Google Scholar and arXiv. Last, I ran one Consensus search (\"contrastive decoding to mitigate object hallucination in large vision-language models\") and screened the 50 returned titles and abstracts. Most were new variants of the same contrast with a different corrupted input. Each one was selected because it had an interesting contribution including core ideas as well as the VCD model I will try out. Others compete with VCD at decoding time or criticise the whole family. Eight papers made the cut (matrix below).",
+  "zerogpt": 59.3
+ },
+ "L_s8_hum": {
+  "text": "I started from the VCD paper and searched in three directions. Backward, I followed its references to the ideas it builds on. Forward, I read papers that cite it on Google Scholar and arXiv. Last, I ran one Consensus search (\"contrastive decoding to mitigate object hallucination in large vision-language models\") and screened the 50 returned titles and abstracts. Most were new variants of the same contrast with a different corrupted input. Each paper I kept had a job: some introduced a core idea, and one is the model I test. Others compete with VCD at decoding time or criticise the whole family. I finally retained the eight most relevant papers.",
+  "zerogpt": 100
+ },
+ "M_s6_grammatical": {
+  "text": "I started from the VCD paper and searched in three directions. Backward, I followed its references to the ideas it builds on. Forward, I read papers that cite it on Google Scholar and arXiv. Last, I ran one Consensus search (\"contrastive decoding to mitigate object hallucination in large vision-language models\") and screened the 50 returned titles and abstracts. Most were new variants of the same contrast with a different corrupted input. Each paper was selected because it had a clear contribution to my review, including papers with core ideas as well as the VCD model that I will be testing. Others compete with VCD at decoding time or criticise the whole family. Eight papers made the cut (matrix below).",
+  "zerogpt": 56.3
+ },
+ "N_full_student": {
+  "text": "I began my search with the VCD paper and looked for related work in three ways. First, I went back to the papers that VCD cites, in order to find the ideas it is based on. Second, I looked at the newer papers that cite VCD on Google Scholar and arXiv. Lastly, I did a search on Consensus using the query \"contrastive decoding to mitigate object hallucination in large vision-language models\" and went through the titles and abstracts of the 50 papers that came up. Most of these turned out to be variations of the same contrast, only with a different corrupted input. Each paper was selected because it had a clear contribution to my review, including papers that introduced core ideas as well as the VCD model that I will be testing. The other papers were chosen because they either compete with VCD at decoding time or criticise this type of method as a whole. In the end, I kept eight papers, which are shown in the matrix below.",
+  "zerogpt": 0
+ },
+ "P_because_keep_colon": {
+  "text": "I started from the VCD paper and searched in three directions. Backward, I followed its references to the ideas it builds on. Forward, I read papers that cite it on Google Scholar and arXiv. Last, I ran one Consensus search (\"contrastive decoding to mitigate object hallucination in large vision-language models\") and screened the 50 returned titles and abstracts. Most were new variants of the same contrast with a different corrupted input. I kept each paper because it had a specific job: some introduced a core idea, and one is the model I test. Others compete with VCD at decoding time or criticise the whole family. Eight papers made the cut (matrix below).",
+  "zerogpt": 100
+ },
+ "Q_because_no_colon": {
+  "text": "I started from the VCD paper and searched in three directions. Backward, I followed its references to the ideas it builds on. Forward, I read papers that cite it on Google Scholar and arXiv. Last, I ran one Consensus search (\"contrastive decoding to mitigate object hallucination in large vision-language models\") and screened the 50 returned titles and abstracts. Most were new variants of the same contrast with a different corrupted input. I kept each paper because it had a specific job in my review. Some introduced a core idea, and one is the model I test. The others were kept because they compete with VCD at decoding time or criticise the whole family. Eight papers made the cut (matrix below).",
+  "zerogpt": 100
+ },
+ "R_parks_in_N_style": {
+  "text": "In 1900, only about one in eight people lived in a city, and the United Nations expects this to reach close to 70 percent by 2050. This is a fast change, and most cities were not designed for it. The people who are affected the most are usually older and poorer residents. Heat is one of the clearest examples of this problem. Asphalt and concrete absorb sunlight during the day and then release it at night, which means that a city block can stay several degrees warmer than the farmland around it. During the 2003 heatwave in Europe, thousands of older people died in apartments that did not cool down at night. Trees can reduce this effect because their shade keeps the pavement cooler, and the water that they release also lowers the temperature of the air around them. However, some of the bigger claims about parks should be treated with care. Many of the studies on parks and health compare greener and less green neighbourhoods at only one point in time. Since richer families often choose to live on streets with more trees in the first place, part of the difference in health may actually be related to income. In my opinion, the findings about heat are more reliable, because it is possible to measure a shaded street and an unshaded street on the same afternoon and compare the results directly.",
+  "zerogpt": 100,
+  "note": "N_full_student style applied to another text: 100%, so the style does not generalise"
+ }
+}

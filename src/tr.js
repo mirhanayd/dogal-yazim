@@ -51,7 +51,7 @@ const TRACE = [
   new RegExp(`${L}+(mış|miş|muş|müş)(lar|ler)?["”’)]*[.!?…]*\\s*$`, 'u'),
   Wt(`bana göre|sanırım|galiba|aslında|açıkçası|doğrusu|belki|herhalde|tabii|yine de|zaten|epey|boşuna|işte|yani|bu yüzden|oysa|üstelik|bakılırsa|sanki|tıpkı|adeta|hâlâ`),
   /^(ama|fakat|yine de|peki|yani|hem)(?!\p{L})/u,
-  /\?|:|—|–|\(|\)/,
+  /\?/,
 ];
 
 function endingType(sentence) {
@@ -89,7 +89,7 @@ function check(paragraphs, text) {
   const results = [];
   const avg = mean(sentences.map((s) => s.words));
 
-  results.push(rule('tr.ritim.ortalama', 'hata', 'Ortalama cümle uzunluğu 8–14 kelime',
+  results.push(rule('tr.ritim.ortalama', 'uyari', 'Ortalama cümle uzunluğu 8–14 kelime',
     avg >= LIMITS.avgMin && avg <= LIMITS.avgMax, `ortalama ${avg.toFixed(1)} kelime`));
   results.push(rule('tr.ritim.uzun', 'hata', '22 kelimeyi geçen cümle yok', null, null,
     sentences.filter((s) => s.words > LIMITS.maxSentence).map((s) => ({ ...s, note: `${s.words} kelime` }))));

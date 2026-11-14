@@ -4,7 +4,7 @@ const { allSentences, mean } = require('./text');
 const { rule, regexHits, authorTraceRule, concreteDetailRule, bareStatisticRule, shortSentenceRules } = require('./common');
 
 const LIMITS = {
-  avgMin: 10, avgMax: 16, avgHardMax: 20, maxSentence: 30, shortSentence: 6,
+  avgMin: 10, avgMax: 22, avgHardMax: 20, maxSentence: 30, shortSentence: 6,
   commasPerSentence: 1, transitionsPerParagraph: 1, thisStartsPerParagraph: 1,
   canHelpTotal: 2, hedgesPerParagraph: 2, bareRun: 4, traceRatio: 0.25, shortShare: 0.15,
 };
@@ -70,7 +70,7 @@ const TRACE = [
   /\b\w+n['’]t\b|\b\w+['’](re|ve|ll|d)\b|\b(it|that|there|here|what|who|let)['’]s\b/i,
   /\b(think|guess|suspect|honestly|frankly|basically|probably|maybe|perhaps|seems?|apparently|actually|really|just|though|anyway|surely|oddly|sadly|luckily|of course|to be fair|admittedly|still)\b/i,
   /^(so|and|but|still|yet|or|then|take|look)\b/i,
-  /\?|—|–|\(|\)|:/,
+  /\?/,
   /\b(same reason|like a|like an|as if|as though|kind of|sort of)\b/i,
 ];
 
@@ -80,7 +80,7 @@ function check(paragraphs, text) {
   const lens = sentences.map((s) => s.words);
   const avg = mean(lens);
 
-  results.push(rule('en.ritim.ortalama', 'hata', 'Ortalama cümle uzunluğu 10–16 kelime',
+  results.push(rule('en.ritim.ortalama', 'uyari', 'Ortalama cümle uzunluğu 10–22 kelime',
     avg >= LIMITS.avgMin && avg <= LIMITS.avgMax,
     `ortalama ${avg.toFixed(1)} kelime`));
 
