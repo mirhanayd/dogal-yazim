@@ -1,49 +1,64 @@
 # dogal-yazim
 
-İngilizce ve Türkçe metinler için stil denetleyicisi: yasaklı AI kalıpları, Türkçede -mektedir ekleri, üçlü listeler, cümle ritmi ve "yazar izi". Komut satırından, MCP sunucusu olarak ya da bir agent skill'i ile kullanılır. Bağımlılığı yoktur; Node 18+ yeterli.
+Humanizer çıktısını anlamı bozmadan ZeroGPT'de %0'a taşımak için iş akışı ve araçlar. İngilizce ve Türkçe metinlerde çalışır. Komut satırından, MCP sunucusu olarak ya da bir agent skill'iyle kullanılır. Bağımlılığı yok, Node 18+ yeterli.
 
-> **Önemli (14 Kasım 2026):** Bu araç ZeroGPT skorunu tahmin etmez ve kurallarına uymak %0 garanti etmez. Kurallara uyan bir paragraf ZeroGPT'de %100 aldı; aynı paragrafın humanizer çıktısı %0 aldı. 17 varyantlı testte hiçbir yazım kuralı iki farklı metinde tutarlı sonuç vermedi (bkz. [Kalibrasyon](#kalibrasyon)). ZeroGPT'yi geçmenin bulduğumuz tek güvenilir yolu: metni ZeroGPT'de dene, **yalnızca işaretlenen cümleleri** yeniden yaz, tekrar dene.
+Bu sürüm (0.3) 38 bin karakterlik bir araştırma raporunun dört bölümünü de ZeroGPT'de %0'a indiren yöntemi kodluyor. Her bölüm 3–5 kez test edildi. Ölçümler [docs/deneyler.md](docs/deneyler.md) dosyasında.
+
+## Ne öğrendik
+
+Bu raporda tek güvenilir yol şu oldu: **metni humanizer yazar, sen yalnızca yanlış kelimeleri düzeltirsin, sonucu ZeroGPT'de defalarca test edersin.**
+
+| Aynı bölüm | Değişen kelime | ZeroGPT |
+| --- | --- | --- |
+| aihumanize çıktısı, dokunulmadan | %0 | %6,5 |
+| Sadece anlamı bozuk kelimeler düzeltilmiş | %16 | %15,8 |
+| Bozuk cümleler Claude tarafından baştan yazılmış | %36 | %74,7 |
+
+Kurallara göre yazılmış paragraf %100 aldı, kullanıcının üslubunu taklit eden paragraf da %100. Humanizer'lar ise anlamı bozuyor: atıf düşürüyor, terimleri değiştiriyor, sayı ve kişi uyduruyor, paragraf atıyor. Araçlar bu ikisinin arasını kapatmak için var.
+
+## İş akışı
 
 ```
-$ npx -y github:mirhanayd/dogal-yazim kontrol odev.txt --dil tr
-dogal-yazim · Türkçe · 1005 kelime, 61 cümle, 16 paragraf
-SONUÇ: GEÇMEDİ — 6 hata, 9 uyarı
-Not: Bu sonuç stil kurallarını ölçer, ZeroGPT skorunu tahmin etmez. …
-
-[HATA] Paragrafta en fazla bir -mektedir — 3 yer  (tr.ekler.mektedir-paragraf)
-    paragraf 10, satır 29: [paragrafta 3 -mektedir] "Giderek daha fazla araştırma, yeşil alanlarda…"
-…
+dogal-yazim parcala orijinal.txt --kelime 200        # 1. humanizer için ≤200 kelimelik parçalar
+#    parçaları humanizer'dan geçir → ham.txt (hiç dokunma), kopyası → duzeltilmis.txt
+dogal-yazim anlam orijinal.txt ham.txt               # 2. bozulan sayı, terim, atıf, cümle, çekince
+#    duzeltilmis.txt'de yalnızca yanlış kelimeleri düzelt; düşen cümleleri humanizer'a tekrar ver
+dogal-yazim fark ham.txt duzeltilmis.txt             # 3. ne kadar dokundun (hedef ≤%15–20)
+dogal-yazim anlam orijinal.txt duzeltilmis.txt       # 4. anlam hatası kalmasın
+dogal-yazim parcala duzeltilmis.txt --karakter 15000 # 5. ZeroGPT pencereleri; her birini 3 kez test et
+dogal-yazim ozet duzeltilmis.txt                     # 6. test ettiğin metinle teslim ettiğin aynı mı
 ```
+
+Tamamı, işaretli blokla ne yapılacağı ve bilinen tuzaklar (başlıklar, pencere sınırları, AI beyanı, ZeroGPT'nin kararsızlığı): `dogal-yazim akis` ya da [rules/akis.md](rules/akis.md).
 
 ## Komutlar
 
 | Komut | Ne yapar |
 | --- | --- |
-| `dogal-yazim kontrol <dosya> [--dil en\|tr\|auto]` | Metni denetler. Çıkış kodu 0 = GEÇTİ, 1 = GEÇMEDİ. |
-| `dogal-yazim kontrol -` | Metni stdin'den okur. |
-| `… --json` | Raporu JSON olarak verir (agent ve script için). |
-| `… --ayrinti` | Tüm bulguları ve geçen kuralları da listeler. |
-| `dogal-yazim kurallar [--dil en\|tr]` | Kuralları yazdırır. |
-| `dogal-yazim mcp` | MCP sunucusu olarak çalışır (stdio). |
+| `akis` | İş akışını ve tuzakları yazdırır. |
+| `parcala <dosya> --kelime N` | Humanizer için paragraf sınırında ≤N kelimelik parçalar. Uzun paragraflar cümle sınırında bölünür. |
+| `parcala <dosya> --karakter N` | ZeroGPT pencereleri (ücretsiz sınır 15000). Başlık satırları çıkarılır, `--basliklar` ile kalır. |
+| `anlam <orijinal> <yeni>` | Paragrafları eşler; kaybolan/uydurulmuş sayılar ("nine thousand" = 9000), kaybolan terim, atıf, dosya yolu ve hash, düşmüş cümle ve paragraf, çekince, niceleyici, olumsuzluk ve soru değişiklikleri. Çıkış 1 = anlam hatası var. |
+| `fark <ham> <duzeltilmis>` | Değişen kelime oranı, toplam ve paragraf paragraf. Çıkış 1 = %25'ten fazla. |
+| `ozet <dosya>` | `tools/zerogpt-tarayici.js` içindeki `__ozet()` ile aynı parmak izi. |
+| `kontrol <dosya> [--dil en\|tr]` | Stil kuralları (yasaklı kalıplar, -mektedir, ritim). ZeroGPT'yi tahmin etmez. |
+| `kurallar [--dil en\|tr]` | Stil kurallarını yazdırır. |
+| `mcp` | MCP sunucusu (stdio). |
 
-`npx -y github:mirhanayd/dogal-yazim …` paketi npm'e yayınlamadan doğrudan GitHub'dan çalıştırır. npm'e yayınlarsan (`npm publish`) kısa hâli `npx -y dogal-yazim …` olur.
+Her komut `--json` alır. Dosya yerine `-` verirsen stdin'den okur. `npx -y github:mirhanayd/dogal-yazim <komut> …` npm'e yayınlamadan doğrudan GitHub'dan çalışır.
 
 ## Agent'larla kullanım
 
-**MCP sunucusu.** İki araç sunar: `dogal_yazim_kontrol` (metni denetler) ve `dogal_yazim_kurallar` (kuralları verir).
-
-Claude Desktop (`claude_desktop_config.json`):
-```json
-{
-  "mcpServers": {
-    "dogal-yazim": { "command": "npx", "args": ["-y", "github:mirhanayd/dogal-yazim", "mcp"] }
-  }
-}
-```
+**MCP sunucusu** altı araç sunar: `dogal_yazim_akis`, `dogal_yazim_parcala`, `dogal_yazim_anlam`, `dogal_yazim_fark`, `dogal_yazim_kontrol`, `dogal_yazim_kurallar`.
 
 Claude Code:
 ```
 claude mcp add dogal-yazim -- npx -y github:mirhanayd/dogal-yazim mcp
+```
+
+Claude Desktop (`claude_desktop_config.json`):
+```json
+{ "mcpServers": { "dogal-yazim": { "command": "npx", "args": ["-y", "github:mirhanayd/dogal-yazim", "mcp"] } } }
 ```
 
 Codex (`~/.codex/config.toml`):
@@ -53,50 +68,25 @@ command = "npx"
 args = ["-y", "github:mirhanayd/dogal-yazim", "mcp"]
 ```
 
-**Skill.** `skills/dogal-yazim/SKILL.md` Claude için hazır bir skill: stil kuralları, ardından "ZeroGPT'de dene → işaretlenen cümleleri yeniden yaz" döngüsü. Agent'ın tarayıcısı varsa ZeroGPT'yi kendisi açar; yoksa işaretlenen cümleleri senden ister.
+**Skill.** `skills/dogal-yazim/SKILL.md`: Claude için hazır skill. **AGENTS.md**: Codex ya da Claude Code ile çalıştığın projenin köküne kopyala.
 
-**AGENTS.md.** Codex ya da Claude Code ile çalıştığın projenin köküne kopyala; agent her metinde aynı döngüyü uygular.
-
-## Kalibrasyon
-
-İlk kurallar 4–5 Kasım 2026'daki ZeroGPT testlerinden çıkarıldı (`test/fixtures`, `npm run calibrate`). 14 Kasım'da gerçek bir ödev paragrafı bu modeli çürüttü:
-
-| Metin | ZeroGPT | dogal-yazim (bugünkü sürüm) |
-| --- | --- | --- |
-| İngilizce AI orijinal | %99.7 | GEÇMEDİ |
-| İngilizce, Clever Humanizer sonrası | %26.5 | GEÇMEDİ |
-| İngilizce, yalnızca ritim kuralları | %48.5 | GEÇTİ |
-| İngilizce, yazar izi + ZeroGPT döngüsü | %0 | GEÇTİ |
-| Türkçe AI orijinal | %80 | GEÇMEDİ |
-| Türkçe, Jotform humanizer sonrası | %67.6 | GEÇMEDİ |
-| Türkçe, kurallar | %6.2 | GEÇTİ |
-| Türkçe, yazar izi + ZeroGPT döngüsü | %0 | GEÇTİ |
-| VCD paragrafı (kurallarla yazıldı) | **%100** | GEÇTİ |
-| VCD paragrafı, aihumanize.io sonrası | **%0** | GEÇMEDİ |
-
-VCD paragrafından 17 varyant üretildi (`test/vcd/variants.json`, `python3 test/vcd/features.py test/vcd/variants.json`):
-
-- Paralel yapıyı ("Backward/Forward/Last") kaldırmak: %100 → %100.
-- "made the cut", "had a job:" gibi deyimleri sadeleştirmek: %100 → %100.
-- "because" ile gerekçe eklemek: %100 → %100.
-- Humanizer'ın tek bir cümlesini koymak: %100 → %59; ilk 4 orijinal + son 3 humanizer cümlesi: %0.
-- Daha uzun, açıklayıcı "öğrenci" üslubuyla baştan yazmak: %0. Ama aynı üslup başka bir metinde: %100.
-
-Sonuç: ZeroGPT tek tek kelime ya da kalıplara değil, metnin bütününe bakan kapalı bir sınıflandırıcı; aynı yazım taktiği bir metinde işe yarıyor, ötekinde yaramıyor. Önceki %0 sonuçların hepsi ZeroGPT ile cümle cümle döngü kurularak alındı, kurallar tek başına yetmedi.
+**Tarayıcı yardımcısı.** `tools/zerogpt-tarayici.js` dosyasını zerogpt.com sekmesinde çalıştır (agent'ın JavaScript aracıyla ya da konsolda). Metni sekmede saklar, küçük değişiklik varyantlarını kuyrukta tekrar tekrar test eder ve sonuçları `window.__sonuclar` dizisine yazar. Ayrıntı `rules/akis.md` dosyasının sonunda.
 
 ## Sınırlar
 
-- Araç ZeroGPT'nin skorunu tahmin etmez. GEÇTİ, "stil kurallarına uyuyor" demektir, "ZeroGPT'yi geçer" değil.
-- Humanizer'lar skoru düşürürken anlamı da bozabiliyor: aihumanize.io, VCD paragrafında yöntem açıklamasını üç yerde değiştirdi. Çıktıyı her zaman kaynakla karşılaştır.
-- Kalibrasyon az sayıda metne ve ZeroGPT'nin bugünkü sürümüne dayanıyor. Başka dedektörler ya da sonraki sürümler farklı sonuç verebilir.
-- "Yazar izi" tespiti sezgiseldir (birinci şahıs, görüş sözcükleri, soru, benzetme vb.); kaba bir göstergedir.
-- Uydurma deneyim ya da kaynak eklemek bu aracın amacı değildir. Ders ödevlerinde dersin yapay zekâ kullanım kuralına uy.
+- Skor sözü verilemez. ZeroGPT aynı metne farklı zamanlarda farklı skor verebiliyor (aynı bölüm %0, %3,3, %0, %4,8). Başka dedektörler (Turnitin, GPTZero) test edilmedi.
+- Sonuç pencereye bağlı: Bölüm bölüm %0 olan metin başlıklarla ya da bölüm ortasından başlayan bir pencerede %17–35 çıkabildi.
+- `anlam` sezgisel çalışır. Tersine dönen iddiaları, değişen özneyi ve nedenselliğe dönen ilişkileri her zaman yakalamaz; paragrafları orijinalle yan yana oku.
+- Humanizer siteleri kota, giriş ve CAPTCHA koyar. Bunları kullanıcı kendisi geçer, agent'lar geçmez.
+- Uydurma deney, kaynak ya da deneyim eklemek bu aracın amacı değil. Ders ödevlerinde dersin yapay zekâ kullanım kuralına uy; AI ve humanizer kullanımını beyan et.
 
 ## Geliştirme
 
 ```
-npm test            # 12 regresyon testi
-npm run calibrate   # test metinleri ve ZeroGPT skorları yan yana
+npm test            # 21 regresyon testi
+npm run calibrate   # eski stil kalibrasyonu: test metinleri ve ZeroGPT skorları yan yana
 ```
+
+`test/vcd/` ve `test/calibration.json`: 4–14 Kasım stil deneylerinin verisi.
 
 Lisans: MIT

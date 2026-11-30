@@ -1,6 +1,6 @@
 # Türkçe yazım kuralları (dogal-yazim)
 
-Bu kurallar yaygın AI kalıplarını temizler; ZeroGPT skorunu garanti ETMEZ (14 Kasım'da tüm kurallara uyan bir paragraf %100 aldı). Denetleyici geçince metni ZeroGPT'de dene ve yalnızca işaretlenen cümleleri yeniden yaz.
+Bu kurallar yaygın AI kalıplarını temizler ama ZeroGPT'yi tahmin ETMEZ (tüm kurallara uyan bir paragraf %100 aldı). %0 için humanizer iş akışını kullan: `rules/akis.md` (`dogal-yazim akis`). Bu kurallar ilk taslak için ve en sondaki, her değişiklikten sonra test edilen temizlik için.
 Köşeli parantezdeki kimlikler aracın çıktısıyla aynıdır.
 
 ## 1. Yazar izi
