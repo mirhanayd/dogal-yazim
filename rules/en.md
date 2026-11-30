@@ -1,6 +1,6 @@
 # English writing rules (dogal-yazim)
 
-These rules remove common AI patterns. They do NOT guarantee a ZeroGPT score: on 14 Nov 2026 a paragraph that followed all of them scored 100%. After the checker passes, test on ZeroGPT and rewrite only the highlighted sentences until 0%.
+These rules remove common AI patterns. They do NOT predict ZeroGPT: a paragraph that followed all of them scored 100%. To reach 0%, use the humanizer workflow in `rules/akis.md` (`dogal-yazim akis`); use these rules for first drafts and for a last clean-up done one change at a time.
 Rule ids in brackets match the checker output.
 
 ## 1. Author trace

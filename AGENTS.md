@@ -1,25 +1,25 @@
 # AGENTS.md — dogal-yazim
 
-Use these instructions whenever you write or revise English or Turkish prose in this project (essays, reports, assignments, posts).
+Use this whenever the user wants English or Turkish prose (essay, report, assignment) to read as human-written on ZeroGPT. Full workflow with numbers: `npx -y github:mirhanayd/dogal-yazim akis` (MCP: `dogal_yazim_akis`).
+
+## The one rule
+The text that passes ZeroGPT comes from a humanizer, not from you. On the same section: raw humanizer output 6.5% AI, with 16% of words fixed 15.8%, with sentences rewritten by Claude 74.7%. Writing to style rules scored 100%; imitating the user's own style scored 100%. So never rewrite humanizer sentences: fix only the words that are wrong.
 
 ## Loop
-1. Read the rules once: `npx -y github:mirhanayd/dogal-yazim kurallar --dil <en|tr>` (or the MCP tool `dogal_yazim_kurallar`).
-2. Write the draft to a file.
-3. Check it: `npx -y github:mirhanayd/dogal-yazim kontrol <file> --dil <en|tr>` (or MCP `dogal_yazim_kontrol`). Exit code 0 = passed, 1 = failed.
-4. Fix every `[HATA]` line, then `[UYARI]` lines where meaning allows. Rewrite only the sentences the report names.
-5. Repeat 3–4 until the report says `SONUÇ: GEÇTİ`. This only means the style rules pass.
-6. Run the text through ZeroGPT (with a browser tool if you have one; otherwise ask the user to paste the score and the highlighted sentences). Rewrite ONLY the highlighted sentences, change their wording and structure substantially, and re-check. Repeat until 0% or until the user stops.
-7. Diff against the source: numbers, names, hedges and causal strength must be unchanged.
-
-Warning (tested 14 Nov 2026): the checker does not predict ZeroGPT. A paragraph that passed every rule scored 100%; no single writing tactic worked on two different texts. Step 6 is the only part that reliably reached 0%.
-
-## Style rules (hygiene, not a detector guarantee)
-- **Author trace.** Never leave an information sentence bare. Give it a voice: I/we (biz), an opinion (I think / bence), a question, an analogy, or distance to the source ("the UN now guesses…", "BM'ye bakılırsa… yaşıyormuş"). Statistics must never be stated bare.
-- **Rhythm (warning only).** Vary sentence length; EN max 30 words, TR max 22. No three-item lists.
-- **Banned phrases.** EN: furthermore, moreover, crucial, significant, delve, foster, enhance, "plays a … role", ", which"… TR: Bu bağlamda, Bununla birlikte, Dolayısıyla, "önemli bir rol oynamaktadır", "tarafından", -ebilmektedir; -mektedir endings ≤10% of sentences.
-- Full list: `kurallar` command.
+1. Save the source as `orijinal.txt` (paragraphs separated by blank lines).
+2. `dogal-yazim parcala orijinal.txt --kelime 200` → chunks for the humanizer (aihumanize.io: 200 words per free request). The user handles sign-in, quotas and CAPTCHAs; you never do.
+3. Save the humanizer output verbatim as `ham.txt`; copy it to `duzeltilmis.txt`.
+4. `dogal-yazim anlam orijinal.txt ham.txt` → lost/invented numbers, lost terms, citations and paths, dropped sentences and paragraphs, hedge, quantifier, negation and question changes. Also read each paragraph against the source: reversed claims, association turned into cause, wrong subject, wrong technical word.
+5. In `duzeltilmis.txt` change only the wrong words. For dropped or garbled sentences, send the original sentences to the humanizer again and fix its output the same way. Keep harmless oddities (odd word choices, long sentences, ", which", spelled-out numbers).
+6. `dogal-yazim fark ham.txt duzeltilmis.txt` (aim ≤15–20%) and `dogal-yazim anlam orijinal.txt duzeltilmis.txt` (0 errors).
+7. `dogal-yazim parcala duzeltilmis.txt --karakter 15000` → test every window on zerogpt.com **at least 3 times**; ZeroGPT is not deterministic. Accept a window only at 0% on every run. Use `tools/zerogpt-tarayici.js` if you have a browser tool.
+8. A flagged block: (a) revert your own edits in it that meaning does not need; (b) re-humanize the sentences that were flagged in the raw text too; (c) only if no humanizer is available, write 2–3 alternatives for those 2–4 sentences in plain, slightly clumsy student English (passive, prepositional chains, ordinary words, fully grammatical) and test them in a batch. Never rewrite whole paragraphs.
+9. Review fixes and style clean-up (Firstly, Moreover, dashes…) last, one change at a time, each re-tested. Keep only what stays at 0%.
+10. Before delivery: `anlam` against the original, and `dogal-yazim ozet` equal to `__ozet()` in the ZeroGPT tab, so the tested text is the delivered text. Tell the user how many runs each window passed and that headings, other window boundaries and the AI-use paragraph can change the score.
 
 ## Never
-- Invent experiences, sources or data to add voice.
-- Insert deliberate errors or verbless fragments to lower a score.
-- Strengthen or weaken a claim while rewriting.
+- Invent experiences, sources, data or numbers; delete those the humanizer invents.
+- Add deliberate errors or fragments to lower a score.
+- Change a claim's strength (hedges, quantifiers, causality) while fixing.
+- Humanize or hide the user's AI-use statement; remind them once to follow the course policy and to mention the humanizer there.
+- Bypass sign-in walls, CAPTCHAs or bot checks on humanizer or detector sites.

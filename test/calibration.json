@@ -1,5 +1,5 @@
 {
-  "_note": "ZeroGPT results recorded on 2026-11-04 and 2026-11-14. 'flagged' = sentences ZeroGPT highlighted. Since 14 Nov: the checker is a style linter and does not predict ZeroGPT; see test/vcd/variants.json (16 variants).",
+  "_note": "ZeroGPT results recorded on 2026-11-04 and 2026-11-14. 'flagged' = sentences ZeroGPT highlighted. Since 14 Nov: the checker is a style linter and does not predict ZeroGPT; see test/vcd/variants.json (16 variants). 17 Nov: the 0% method is the humanizer workflow in rules/akis.md; numbers in docs/deneyler.md.",
   "en_ai_original.txt": {
     "zerogpt": 99.7,
     "flagged": "all body sentences"
